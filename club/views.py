@@ -72,7 +72,8 @@ def inicio(request):
         "torneos": torneos,
         "fotos_inicio": negocio.FOTOS_INICIO,
         "jugador": negocio.JUGADOR_ESTUDIO,
-        "video": negocio.VIDEO_EVENTO,
+        "evento_destacado": negocio.EVENTO_DESTACADO,
+        "wa_evento_destacado": negocio.enlace_whatsapp("evento_destacado"),
         "seo_titulo_absoluto": "Billares en Medellín · Club de Billares Guayabal",
         "seo_descripcion": ("Club de billar en Guayabal, Medellín: carambola a tres bandas y pool. Reserva tu mesa en línea y conoce la escuela, torneos y eventos."
                             if settings.RESERVAS_EN_LINEA else
@@ -251,7 +252,7 @@ def eventos(request):
     return render(request, "club/eventos.html", {
         "tipos": SolicitudEvento.Tipo.choices,
         "manana": (hoy_bogota() + timedelta(days=1)).isoformat(),
-        "video": negocio.VIDEO_EVENTO,
+        "evento_destacado": negocio.EVENTO_DESTACADO,
         "seo_titulo_absoluto": "Eventos con billar en Medellín · Empresas y fiestas",
         "seo_descripcion": "Eventos empresariales, cumpleaños y celebraciones con billar en Guayabal, Medellín. Cuéntanos tu plan y te respondemos con propuesta.",
     })

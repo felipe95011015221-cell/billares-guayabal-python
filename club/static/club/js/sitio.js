@@ -103,20 +103,6 @@
     mq.addEventListener("change", ajustar);
   });
 
-  // ---------- Video del evento: se descarga solo al pulsar «play» ----------
-  document.querySelectorAll(".video-evento").forEach((caja) => {
-    const video = caja.querySelector("video");
-    const play = caja.querySelector(".boton-play");
-    if (!video || !play) return;
-    play.addEventListener("click", () => {
-      play.remove();
-      video.controls = true;
-      video.focus({ preventScroll: true });
-      video.play();
-      window.evento("video_play", { origen: "evento_club" });
-    });
-  });
-
   // ---------- Galería: filtros (botones con aria-pressed) y visor ----------
   const galeria = document.getElementById("galeria");
   if (galeria) {

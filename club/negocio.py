@@ -121,6 +121,7 @@ MENSAJES_WHATSAPP = {
     "clases": "Hola, Club de Billares Guayabal. Los escribo desde la página de la escuela: me interesan las clases de billar.\n\nModalidad (carambola o pool):\nMi nivel (nunca he jugado, ocasional, frecuente):\n\n¿Qué programas y horarios tienen?",
     "torneos": "Hola, Club de Billares Guayabal. Los escribo desde la página de torneos: quisiera información sobre los próximos torneos y cómo inscribirme.\n\nModalidad de interés (carambola o pool):",
     "eventos": "Hola, Club de Billares Guayabal. Los escribo desde la página de eventos: quisiera cotizar un evento en el club.\n\nTipo de evento (empresarial, cumpleaños, otro):\nFecha deseada:\nNúmero de personas:",
+    "evento_destacado": "Hola, Club de Billares Guayabal. Quisiera información sobre el Gran Sancocho y Día de Parche del domingo 20 de diciembre.",
     "ubicacion": "Hola, Club de Billares Guayabal. Los escribo desde su página web: ¿me confirman la dirección y cómo llegar?",
 }
 
@@ -205,25 +206,30 @@ GALERIA_INICIAL = [
 
 
 @dataclass(frozen=True)
-class Video:
+class EventoDestacado:
     archivo: str
-    portada: str
     ancho: int
     alto: int
     fecha: str
+    fecha_iso: str
     titulo: str
     descripcion: str
-    duracion: str = ""
+    alt: str
 
 
-VIDEO_EVENTO = Video(
-    archivo="videos/evento-2026-11-21.mp4",
-    portada="videos/evento-2026-11-21-portada.webp",
-    ancho=478, alto=850, duracion="1:52",
-    fecha="Sábado 21 de noviembre de 2026",
-    titulo="Así se vivió nuestro último evento",
+EVENTO_DESTACADO = EventoDestacado(
+    archivo="eventos/gran-sancocho-2026.jpeg",
+    ancho=1600,
+    alto=800,
+    fecha="Domingo 20 de diciembre de 2026",
+    fecha_iso="2026-12-20",
+    titulo="Gran sancocho y día de parche",
     descripcion=(
-        "Buena comida, partidas en todas las mesas, la barra llena y mucha gente compartiendo. "
-        "Ese es el ambiente del Club de Billares Guayabal: respeto, buena actitud y amor por el billar."
+        "Ven a disfrutar entre amigos con buena rumba y sabor. "
+        "Te esperamos en Carrera 52 #9-17, Guayabal, Medellín."
+    ),
+    alt=(
+        "Afiche del Gran Sancocho y Día de Parche, domingo 20 de diciembre, "
+        "en el Club de Billares Guayabal, Carrera 52 #9-17."
     ),
 )

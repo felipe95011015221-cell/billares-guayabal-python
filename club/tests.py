@@ -179,6 +179,17 @@ class Paginas(Base):
                 self.assertEqual(self.cliente.get(url).status_code, 200)
         self.assertEqual(self.cliente.get("/no-existe/").status_code, 404)
 
+    def test_evento_destacado_muestra_el_afiche_y_sus_datos(self):
+        for ruta in ["/", "/eventos/"]:
+            with self.subTest(ruta=ruta):
+                html = self.cliente.get(ruta).content.decode()
+                self.assertIn("club/img/eventos/gran-sancocho-2026.jpeg", html)
+                self.assertIn("Gran sancocho y día de parche", html)
+                self.assertIn("Domingo 20 de diciembre de 2026", html)
+                self.assertIn("Carrera 52 #9-17", html)
+                self.assertNotIn("Así se vivió nuestro último evento", html)
+                self.assertNotIn("<video", html)
+
     def test_panel_requiere_ingreso_y_carga(self):
         self.assertEqual(self.cliente.get("/admin/club/reserva/").status_code, 302)
         admin = get_user_model().objects.create_superuser("admin-prueba", "x@ejemplo.test", "clave-de-prueba-larga")

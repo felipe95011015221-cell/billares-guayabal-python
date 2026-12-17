@@ -1,0 +1,24 @@
+{% load club_tags %}
+<section class="seccion textura-verde tono-verde">
+  <div class="contenedor">
+    <div class="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+      <div class="revelar lg:col-span-6">
+        <p class="eyebrow mb-6">Evento destacado</p>
+        <h2 class="titulo-seccion">{{ evento_destacado.titulo }}</h2>
+        <time datetime="{{ evento_destacado.fecha_iso }}" class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-oro">{{ evento_destacado.fecha }}</time>
+        <p class="mt-4 max-w-xl text-base leading-relaxed text-marfil/85 sm:text-lg">{{ evento_destacado.descripcion }}</p>
+        {% if con_boton %}
+        <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+          <a href="{{ wa_evento_destacado }}" target="_blank" rel="noopener noreferrer" data-evento="cta_whatsapp" data-evento-origen="evento_destacado" class="btn btn-md btn-oro">Consultar por WhatsApp</a>
+          <a href="{{ enlace_como_llegar }}" target="_blank" rel="noopener noreferrer" data-evento="cta_como_llegar" data-evento-origen="evento_destacado" class="btn btn-md btn-contorno">Cómo llegar</a>
+        </div>
+        {% endif %}
+      </div>
+      <div class="revelar lg:col-span-6 lg:col-start-7">
+        <div class="relative mx-auto w-full max-w-2xl overflow-hidden rounded-2xl border border-oro/30 bg-carbon" style="aspect-ratio: {{ evento_destacado.ancho }} / {{ evento_destacado.alto }}">
+          <img src="{{ evento_destacado.archivo|img }}" alt="{{ evento_destacado.alt }}" width="{{ evento_destacado.ancho }}" height="{{ evento_destacado.alto }}" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-contain">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
